@@ -208,8 +208,18 @@
     __VA_ARGS__                                      \
   }
 
+// The describe macros size the tag array as the member count that the descriptor checks ids
+// against. The compiler gives the same array, and a tool that does not expand PP_EACH (for
+// example Cppcheck, which sees one tag) still sees the right length and reports no index out of
+// bounds. The casts keep the extension's size free of arithmetic between two enum types, which
+// C++20 deprecates.
+#define PP_I_ENUM_TAGS_SIZED(NAME, SIZE)             \
+  static char const * NAME##_TAGS[SIZE] = {          \
+    PP_I_ENUM_TAGS_EXPAND(NAME##IDs)                 \
+  }
+
 #define ENUM_DESCRIBE(NAME)                          \
-  ENUM_TAGS_AUTO(NAME);                              \
+  PP_I_ENUM_TAGS_SIZED(NAME, NAME##_COUNT);          \
   PP_I_ENUM_DESCRIPTOR_DEFINITION(NAME);             \
   PP_I_ENUM_DECODER_DEFINITION(NAME)
 
@@ -218,9 +228,9 @@
   PP_I_ENUM_DESCRIPTOR_DEFINITION(NAME);             \
   PP_I_ENUM_DECODER_DEFINITION(NAME)
 
-#define EXTENDED_ENUM_DESCRIBE(BASE, EXTENDED)                 \
-  ENUM_TAGS_AUTO(EXTENDED);                                    \
-  PP_I_EXTENDED_ENUM_DESCRIPTOR_DEFINITION(BASE, EXTENDED);    \
+#define EXTENDED_ENUM_DESCRIBE(BASE, EXTENDED)                                   \
+  PP_I_ENUM_TAGS_SIZED(EXTENDED, (int)EXTENDED##_COUNT - (int)BASE##_COUNT);     \
+  PP_I_EXTENDED_ENUM_DESCRIPTOR_DEFINITION(BASE, EXTENDED);                      \
   PP_I_ENUM_DECODER_DEFINITION(EXTENDED)
 
 // Arrays with elements mapped to enum members

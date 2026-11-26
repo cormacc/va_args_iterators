@@ -25,7 +25,7 @@ ruby pp_iterators.rb --limit 127 > pp_iter.h
 ./inspect_macro_expansion         # = gcc -I . -I ./vendor/catch -E test/pp_iter_test.cpp
 ```
 
-`CMakeLists.txt` declares `cmake_minimum_required(VERSION 3.21...4.4)`: 3.21 is the first version that reads `CMakePresets.json` version 3, which does not need a `generator`, and 4.4 is the newest version tested. Raise the upper bound when you test a newer CMake. The expected result is `All tests passed (95 assertions in 11 test cases)`.
+`CMakeLists.txt` declares `cmake_minimum_required(VERSION 3.21...4.4)`: 3.21 is the first version that reads `CMakePresets.json` version 3, which does not need a `generator`, and 4.4 is the newest version tested. Raise the upper bound when you test a newer CMake. The expected result is `All tests passed (97 assertions in 11 test cases)`.
 
 CI: `.github/workflows/ci.yml` runs the `gcc` and `clang` presets on ubuntu-latest through `nix develop`, and the `msvc` preset on windows-latest. Validate a workflow change with `nix run nixpkgs#actionlint -- .github/workflows/ci.yml`.
 

@@ -42,6 +42,7 @@ TAGGED_ENUM(Colour);
 ENUM_DESCRIBE(Colour);
 CHECK(enum_count, Colour_COUNT == 3)
 CHECK(enum_max, ENUM_MAX(Colour) == BLUE)
+CHECK(enum_tags_size, sizeof(Colour_TAGS) / sizeof(Colour_TAGS[0]) == Colour_COUNT)
 
 // An extension with one member: the generated list must not end in a stray comma
 #define ShadeIDs GREY
@@ -49,6 +50,7 @@ TAGGED_ENUM_EXTEND(Colour, Shade);
 EXTENDED_ENUM_DESCRIBE(Colour, Shade);
 CHECK(extend_one_first, (int)GREY == (int)Colour_COUNT)
 CHECK(extend_one_count, (int)Shade_COUNT == (int)Colour_COUNT + 1)
+CHECK(extend_one_tags_size, sizeof(Shade_TAGS) / sizeof(Shade_TAGS[0]) == 1)
 
 #define HueIDs CYAN, MAGENTA
 ENUM_TYPE_EXTEND(Colour, Hue);

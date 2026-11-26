@@ -240,7 +240,7 @@ Assuming =my_tagged_enum.h= contains the listing provided above for either the t
 ... which expands to ...
 
 #+BEGIN_SRC c
-  static char const * FavouritePiper_TAGS[] = {
+  static char const * FavouritePiper_TAGS[FavouritePiper_COUNT] = {
       "WILLIE_CLANCY",
       "SEAMUS_ENNIS",
       "TOMMY_RECK",
@@ -251,6 +251,8 @@ Assuming =my_tagged_enum.h= contains the listing provided above for either the t
 #+END_SRC
 
 =FavouritePiper_fromCString= uses =strcmp=, so =pp_enum.h= includes =<string.h>=.
+
+The tag array states its size, the member count that =FavouritePiper_asCString= checks ids against. The compiler gives the same array, and a static analyser that does not expand =PP_EACH=, such as Cppcheck, then does not report an index out of bounds. =EXTENDED_ENUM_DESCRIBE= sizes its array as the members that the extension adds. =ENUM_TAGS_AUTO(Name)= declares the array without a size.
 
 *** Custom tag definition
 This sacrifices the protection against re-arrangement of members. The tag array has one entry for each enum member, so the compiler warns if there are more tags than members. It does not warn if there are fewer: the missing tags are null pointers.
@@ -313,7 +315,7 @@ The Nix flake supplies a development shell with CMake, GCC, Clang and Ruby. Run 
   ctest --preset gcc
 #+end_src
 
-All tests should pass. Run =./build/gcc/tests= for the Catch2 report (95 assertions in 11 test cases). Replace =gcc= with =clang= to build and test with Clang.
+All tests should pass. Run =./build/gcc/tests= for the Catch2 report (97 assertions in 11 test cases). Replace =gcc= with =clang= to build and test with Clang.
 
 ** Continuous integration
 The GitHub Actions workflow [[./.github/workflows/ci.yml]] runs the =gcc= and =clang= presets on Linux, in the Nix development shell, and the =msvc= preset on Windows.

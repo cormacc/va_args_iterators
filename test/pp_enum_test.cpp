@@ -49,6 +49,10 @@ SCENARIO("TAGGED_ENUM with ENUM_DESCRIBE") {
       REQUIRE(ENUM_MAX(Piper) == TOMMY_RECK);
     }
 
+    THEN("the tag array has one tag for each member") {
+      REQUIRE(sizeof(Piper_TAGS) / sizeof(Piper_TAGS[0]) == Piper_COUNT);
+    }
+
     THEN("each member's tag is its name") {
       REQUIRE(strcmp(Piper_asCString(WILLIE_CLANCY), "WILLIE_CLANCY") == 0);
       REQUIRE(strcmp(Piper_asCString(SEAMUS_ENNIS), "SEAMUS_ENNIS") == 0);
@@ -104,6 +108,10 @@ SCENARIO("Extended enums") {
       REQUIRE(TOMMY_PEOPLES == Piper_COUNT);
       REQUIRE(MARTIN_HAYES == Piper_COUNT + 1);
       REQUIRE(Fiddler_COUNT == Piper_COUNT + 2);
+    }
+
+    THEN("its tag array holds only the members that it adds") {
+      REQUIRE(sizeof(Fiddler_TAGS) / sizeof(Fiddler_TAGS[0]) == 2);
     }
 
     THEN("its descriptor and decoder cover the base and the extension") {
